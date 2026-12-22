@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     // The resume is now the PDF; keep old /resume links working.
-    return [{ source: "/resume", destination: "/raj-barmaiya-resume.pdf", permanent: true }];
+    return [{ source: "/resume", destination: "/abhishek-pawar-resume.pdf", permanent: true }];
   },
   cacheComponents: true,
   partialPrefetching: true,

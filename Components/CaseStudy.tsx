@@ -2,7 +2,6 @@ import { GlassLink } from "./GlassTransition";
 import DetailMotion from "@/Components/DetailMotion";
 import AccentTitle from "./AccentTitle";
 import type { CaseStudySection, PortfolioEntry } from "@/app/portfolio-data";
-import { WhatsAppLink } from "./Contact";
 import { DiagramCover, Tags } from "./PortfolioVisuals";
 import SystemDesign from "./SystemDesign";
 import { ArrowLeft } from "lucide-react";
@@ -91,13 +90,6 @@ export default function CaseStudy({ entry }: { entry: PortfolioEntry }) {
       )}
       {entry.sections?.map((section) => <DetailSection key={section.title} section={section} />)}
       <SystemDesign flow={entry.flow} schema={entry.schema} note={entry.diagramNote} />
-      {entry.feedback && (
-        <section className="mt-9 rounded-2xl border border-line bg-surface p-5 sm:p-7">
-          <h2 className="mb-2 text-[1.375rem]">Share your feedback</h2>
-          <p className="mb-4 max-w-[64ch] text-muted">{entry.feedback}</p>
-          <WhatsAppLink label="Send feedback on WhatsApp" />
-        </section>
-      )}
     <DetailMotion />
     </main>
   );

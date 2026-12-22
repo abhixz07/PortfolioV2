@@ -18,7 +18,7 @@ export function pageMetadata({ title, description, path }: { title?: string; des
 const personId = `${seo.url}/#person`;
 const websiteId = `${seo.url}/#website`;
 
-/** schema.org graph: ties the name "Raj Barmaiya" to this site and to the LinkedIn/GitHub profiles. */
+/** schema.org graph: ties the person to this site. */
 export function structuredData() {
   return {
     "@context": "https://schema.org",
@@ -67,10 +67,10 @@ export function structuredData() {
 /** Every indexable route, used by the sitemap. */
 export const indexableRoutes = [
   { path: "/", priority: 1 },
-  { path: "/fintech", priority: 0.8 },
-  { path: "/devops", priority: 0.8 },
-  { path: "/ai-agents", priority: 0.7 },
-  { path: "/mistakes", priority: 0.7 },
+  { path: "/networking", priority: 0.8 },
+  { path: "/monitoring", priority: 0.8 },
+  { path: "/security", priority: 0.7 },
+  { path: "/troubleshooting", priority: 0.7 },
   ...experience.map(({ id }) => ({ path: `/experience/${id}`, priority: 0.8 })),
   ...projects.map(({ id }) => ({ path: `/projects/${id}`, priority: 0.7 })),
 ];

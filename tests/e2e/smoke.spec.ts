@@ -45,11 +45,11 @@ for (const route of routes) {
   });
 }
 
-test("resume opens the PDF in a new tab from the hero, and /resume redirects to it", async ({ page, request }) => {
+test("resume opens the PDF in the same tab from the hero, and /resume redirects to it", async ({ page, request }) => {
   await page.goto("/");
   const heroResume = page.locator(".hero a", { hasText: "View resume" });
-  await expect(heroResume).toHaveAttribute("href", "/raj-barmaiya-resume.pdf");
-  await expect(heroResume).toHaveAttribute("target", "_blank");
+  await expect(heroResume).toHaveAttribute("href", "/abhishek-pawar-resume.pdf");
+  await expect(heroResume).not.toHaveAttribute("target", "_blank");
   const pdf = await request.get("/resume");
   expect(pdf.ok()).toBe(true);
   expect(pdf.headers()["content-type"]).toContain("application/pdf");

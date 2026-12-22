@@ -10,7 +10,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/projects/[slug]">) {
   const { slug } = await params;
   const entry = projects.find((project) => project.id === slug);
-  return pageMetadata({ title: entry?.title, description: entry ? `${entry.tagline ?? entry.about} A project by Raj Barmaiya.` : undefined, path: `/projects/${slug}` });
+  return pageMetadata({ title: entry?.title, description: entry ? `${entry.tagline ?? entry.about} A project by Abhishek Pawar.` : undefined, path: `/projects/${slug}` });
 }
 
 export default async function Page({ params }: PageProps<"/projects/[slug]">) {

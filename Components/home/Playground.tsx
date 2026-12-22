@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import Matter from "matter-js";
-import { Boxes, Braces, Cloud, PenTool, Search, Sparkles, Webhook } from "lucide-react";
-import { siCss, siDocker, siGraphql, siMongodb, siNestjs, siNextdotjs, siNodedotjs, siRazorpay, siReact, siTypescript, siVercel } from "simple-icons";
+import { Activity, Boxes, Cloud, Lock, Network, Route, Search, Shield } from "lucide-react";
+import { siCisco, siFortinet, siJavascript, siMongodb, siMysql, siNestjs, siPython, siWireshark } from "simple-icons";
 import type { PlaygroundSkill, SkillShape } from "@/app/portfolio-data";
 
 type Copy = { title: string; tip: string; zeroG: string; shake: string; add: string; skills: PlaygroundSkill[] };
@@ -16,11 +16,10 @@ const concept = (Icon: typeof Cloud) => <Icon size={22} strokeWidth={2} aria-hid
 
 /** Icon keys used in content data → brand logos (simple-icons) or concept icons (lucide). */
 const icons: Record<string, ReactNode> = {
-  react: brand(siReact), nextjs: brand(siNextdotjs), nodejs: brand(siNodedotjs), nestjs: brand(siNestjs),
-  mongodb: brand(siMongodb), typescript: brand(siTypescript), graphql: brand(siGraphql), docker: brand(siDocker),
-  razorpay: brand(siRazorpay), css: brand(siCss), vercel: brand(siVercel),
-  cloud: concept(Cloud), pen: concept(PenTool), sparkles: concept(Sparkles), braces: concept(Braces),
-  webhook: concept(Webhook), search: concept(Search), boxes: concept(Boxes),
+  cisco: brand(siCisco), fortinet: brand(siFortinet), wireshark: brand(siWireshark), python: brand(siPython),
+  mysql: brand(siMysql), mongodb: brand(siMongodb), javascript: brand(siJavascript), nestjs: brand(siNestjs),
+  shield: concept(Shield), lock: concept(Lock), route: concept(Route), network: concept(Network),
+  activity: concept(Activity), cloud: concept(Cloud), search: concept(Search), boxes: concept(Boxes),
 };
 
 const SIDES: Partial<Record<SkillShape, number>> = { hexagon: 6, octagon: 8, pentagon: 5 };

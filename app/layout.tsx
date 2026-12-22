@@ -4,6 +4,7 @@ import { Instrument_Serif, JetBrains_Mono, Space_Grotesk } from "next/font/googl
 import Navbar from "@/Components/Navbar";
 import SiteFx from "@/Components/SiteFx";
 import DetailChrome from "@/Components/DetailChrome";
+import WhatsAppButton from "@/Components/WhatsAppButton";
 import { GlassTransition } from "@/Components/GlassTransition";
 import { seo } from "@/app/portfolio-data";
 import "./globals.css";
@@ -59,6 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Suspense fallback={null}><Navbar /></Suspense>
           {children}
           <Suspense fallback={null}><DetailChrome /></Suspense>
+          <WhatsAppButton />
         </GlassTransition>
       </body>
     </html>

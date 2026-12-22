@@ -23,11 +23,11 @@ test("homepage sections render, reveal and log no errors", async ({ page }, info
   const errors = collectErrors(page);
   await page.goto("/");
   await expect(page.locator(".hello-loader")).toHaveCount(0, { timeout: 8000 });
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("I build reliable backend systems");
-  for (const id of ["services", "work", "approach", "experience", "process", "contact"]) {
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("I keep business networks up");
+  for (const id of ["services", "troubleshooting", "work", "approach", "experience", "process", "contact"]) {
     await expect(page.locator(`#${id}`)).toBeAttached();
   }
-  await expect(page.locator(".proj")).toHaveCount(4);
+  await expect(page.locator(".proj")).toHaveCount(3);
   await scrollThrough(page);
   await expect(page.locator(".rb-home .rv.in").first()).toBeVisible();
   await expect(page.locator(".ctr").first()).not.toHaveText("0");
@@ -50,9 +50,9 @@ test("homepage is fully readable with reduced motion", async ({ browser }) => {
 
 test("glass link from a detail page lands on the homepage anchor", async ({ page }) => {
   const errors = collectErrors(page);
-  await page.goto("/projects/sprint");
+  await page.goto("/projects/projectra");
   await expect(page.locator("h1 .accent-word")).toHaveText("Board");
-  await expect(page.locator(".rb-next")).toHaveAttribute("href", "/projects/optimizer");
+  await expect(page.locator(".rb-next")).toHaveAttribute("href", "/projects/enterprise-network");
   await page.getByRole("link", { name: "Back to projects" }).click();
   await expect(page).toHaveURL(/\/#work$/);
   await expect(page.locator("[data-glass-overlay]")).toHaveCount(0, { timeout: 8000 });
@@ -60,7 +60,7 @@ test("glass link from a detail page lands on the homepage anchor", async ({ page
   expect(errors).toEqual([]);
 });
 
-for (const route of ["/fintech", "/devops", "/ai-agents", "/experience/thrivedge", "/projects/canteen"]) {
+for (const route of ["/networking", "/monitoring", "/security", "/troubleshooting", "/experience/ltimindtree", "/projects/network-monitor"]) {
   test(`${route} uses the site shell`, async ({ page }) => {
     const errors = collectErrors(page);
     await page.goto(route);

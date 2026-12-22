@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { Mail } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import { siGithub, siInstagram, siWhatsapp } from "simple-icons";
 import { contact, home, incidents, projects, site } from "@/app/portfolio-data";
 import { GlassLink } from "../GlassTransition";
@@ -24,6 +24,7 @@ const socialIcons: Record<string, React.ReactNode> = {
   linkedin: <svg viewBox="0 0 16 16" width="17" height="17" fill="currentColor" aria-hidden="true"><path d={linkedinPath} /></svg>,
   whatsapp: logo(siWhatsapp.path),
   instagram: logo(siInstagram.path),
+  phone: <Phone size={19} strokeWidth={2} aria-hidden="true" />,
   mail: <Mail size={19} strokeWidth={2} aria-hidden="true" />,
 };
 
@@ -35,9 +36,9 @@ const serviceIcons = {
 };
 
 const incidentIcons = {
-  "deleted-table": <><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5M3 12c0 1.7 4 3 9 3s9-1.3 9-3" /></>,
-  "split-payments": <><path d="M19 7V4a1 1 0 00-1-1H5a2 2 0 000 4h15a1 1 0 011 1v4h-3a2 2 0 000 4h3a1 1 0 001-1v-2a1 1 0 00-1-1" /><path d="M3 5v14a2 2 0 002 2h15a1 1 0 001-1v-4" /></>,
-  "domain-expiry": <><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" /></>,
+  "link-flap": <path d="M22 12h-4l-3 9L9 3l-3 9H2" />,
+  "packet-loss": <><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /><path d="M14 6h3a1 1 0 011 1v3M10 18H7a1 1 0 01-1-1v-3" /></>,
+  "tunnel-down": <><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 018 0v4" /></>,
 };
 
 function ApproachVisual({ kind }: { kind: "pay" | "ops" | "ai" }) {
@@ -71,7 +72,7 @@ export default function HomePage() {
               <div className="ctas">
                 <a href={`#${hero.primary.id}`} className="btn primary magnetic"><div className="fill" /><span>{hero.primary.label}</span><ArrowUpRight /></a>
                 <a href={`#${hero.secondary.id}`} className="btn ghost magnetic"><div className="fill" /><span>{hero.secondary.label}</span></a>
-                <a href={hero.resume.href} target="_blank" rel="noopener noreferrer" className="btn ghost magnetic"><div className="fill" /><span>{hero.resume.label}</span><ArrowUpRight /></a>
+                <a href={hero.resume.href} className="btn ghost magnetic"><div className="fill" /><span>{hero.resume.label}</span><ArrowUpRight /></a>
               </div>
               <ul className="socials" aria-label="Social links">
                 {hero.socials.map((social) => (
@@ -153,24 +154,24 @@ export default function HomePage() {
         </section>
 
         {/* LESSONS */}
-        <section id="mistakes" className="wrap" style={{ paddingTop: 40 }} aria-labelledby="mistakes-title">
+        <section id="troubleshooting" className="wrap" style={{ paddingTop: 40 }} aria-labelledby="troubleshooting-title">
           <div className="svc-head">
             <div>
-              <span className="eyebrow">{home.mistakes.eyebrow}</span>
-              <h2 id="mistakes-title" className="title split"><SplitText segments={home.mistakes.title} /></h2>
+              <span className="eyebrow">{home.troubleshooting.eyebrow}</span>
+              <h2 id="troubleshooting-title" className="title split"><SplitText segments={home.troubleshooting.title} /></h2>
             </div>
-            <p className="rv">{home.mistakes.intro}</p>
+            <p className="rv">{home.troubleshooting.intro}</p>
           </div>
           <div className="approach">
             {incidents.map((incident, index) => (
-              <GlassLink key={incident.id} className="ap lesson rv" href={`/mistakes#${incident.id}`} style={{ "--c": home.mistakes.colors[incident.id] } as CSSProperties}>
+              <GlassLink key={incident.id} className="ap lesson rv" href={`/troubleshooting#${incident.id}`} style={{ "--c": home.troubleshooting.colors[incident.id] } as CSSProperties}>
                 <div className="ap-top"><span className="mono">{String(index + 1).padStart(2, "0")}</span><span className="ap-go"><ArrowUpRight /></span></div>
                 <div className="lesson-ico" aria-hidden="true">
                   <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{incidentIcons[incident.id]}</svg>
                 </div>
                 <h3>{incident.title}</h3>
                 <p>{incident.summary}</p>
-                <span className="ap-link">{home.mistakes.link}</span>
+                <span className="ap-link">{home.troubleshooting.link}</span>
               </GlassLink>
             ))}
           </div>
@@ -183,7 +184,7 @@ export default function HomePage() {
           <div className="xp">
             <div className="xp-side rv">
               <p>{experience.intro}</p>
-              <a href={contact.resume} target="_blank" rel="noopener noreferrer" className="btn ghost magnetic"><div className="fill" /><span>{experience.resumeLabel}</span></a>
+              <a href={contact.resume} className="btn ghost magnetic"><div className="fill" /><span>{experience.resumeLabel}</span></a>
             </div>
             <div className="timeline">
               <div className="prog" aria-hidden="true" />
